@@ -1,5 +1,8 @@
 import java.util.Scanner;
-
+// Game - the menu, input handling and match logic for PayLoad Pursuit.
+// Data is held in plain arrays for simplicity, but could be improved with dynamic structures or databases.
+// Players[] holds all players, headToHeadWins[][] tracks wins between players, and matchHistory[] records match results.
+// Everything is in memory only and is lost when the program exits.
 public class Game {
     private final Scanner input = new Scanner(System.in);
     private final Player[] players = new Player[1000];

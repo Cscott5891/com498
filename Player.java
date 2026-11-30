@@ -1,10 +1,15 @@
+// Player - one player and their running statistics.
+// Two kinds of data are kept here:
+// - per-match state which reset at the start of each match/round.
+// - lifetime static which persist for the whole program run.
 public class Player {
     private String name;
-    private Hand hand;
-    private int totalScore;
-    private int matchesPlayed;
-    private int wins;
+    private Hand hand; // cards held in the current round
+    private int totalScore; // cumulative score in the current
+    private int matchesPlayed; // lifetime matches played
+    private int wins; // lifetime match wins
 
+    // Creates a new player with an empty hand and zeroed statistics.
     public Player(String name) {
         this.name = name;
         this.hand = new Hand();

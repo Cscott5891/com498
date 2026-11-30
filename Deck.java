@@ -1,7 +1,11 @@
+// Deck - a standard 52 - card deck stored in a plain array.
+// Drawing does not remove cards from the array. Instead, "nextCard" is an index.
+// The cards from nextCard onwards are the ones still "in the deck".
 public class Deck {
-    private Card[] cards;
-    private int nextCard;
+    private Card[] cards; // all 52 cards
+    private int nextCard; // index of the next card to be drawn
 
+    // Builds a new, ORDERED deck.
     public Deck() {
         cards = new Card[52];
         String[] suits = {"Hearts", "Diamonds", "Clubs", "Spades"};
@@ -15,13 +19,13 @@ public class Deck {
         }
         nextCard = 0;
     }
-
+// prints every card in its current order.
     public void displayDeck() {
         for (Card card : cards) {
             System.out.println(card);
         }
     }
-
+// Deals the next card and moves the draw position on by one. Throws IllegalStateException if all 52 cards have already been drawn.
     public Card drawCard() {
         if (nextCard < cards.length) {
             return cards[nextCard++];
@@ -29,11 +33,11 @@ public class Deck {
             throw new IllegalStateException("No more cards in the deck.");
         }
     }
-
+// How many cards are still available to draw.
     public int cardsRemaining() {
         return cards.length - nextCard;
     }
-
+// Average card value of the cards still in the deck.
     public void shuffle() {
         for (int i = cards.length - 1; i > 0; i--) {
             int j = (int) (Math.random() * (i + 1));
