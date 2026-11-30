@@ -7,9 +7,9 @@ public class ScoreCalculator {
         int difference = Math.abs(target - total);
 
         if (difference == 0) {
-            return -4; // Perfect hit bonus
+            return RuleConfig.PERFECT_HIT_BONUS; // Perfect hit bonus
         } else if (total > target) {
-            return difference * 3; // Overshoot penalty
+            return difference * RuleConfig.OVERSHOOT_MULTIPLIER; // Overshoot penalty
         } else {
             return difference; // Undershoot penalty
         }

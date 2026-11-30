@@ -11,7 +11,7 @@ public class Game {
     public void menu() {
         int choice;
         do {
-            System.out.println(" Playload Pursuit Menu: ");
+            System.out.println(" Payload Pursuit Menu: ");
             System.out.println("1. Play Match");
             System.out.println("2. View Leaderboard");
             System.out.println("3. Run simulation");
@@ -174,8 +174,16 @@ public class Game {
     }
 
     private void deal(Player player, Deck deck, int count, int target, boolean show) {
-        if (show) System.out.println(player.getName() + " draws " + count + " cards:");
-        for (int i = 0; i < count; i++) player.getHand().addCard(deck.drawCard());
+        if (show) {
+            System.out.println(player.getName() + " draws " + count + " cards:");
+        }
+        for (int i = 0; i < count; i++) {
+            Card card = deck.drawCard();
+            player.getHand().addCard(card);
+            if (show) {
+                System.out.println(card);
+            }
+        }
 
         int total = player.getHand().getBestTotal(target);
         int score = scoreCalculator.calculateScore(player.getHand(), target);
@@ -235,18 +243,18 @@ public class Game {
             System.out.println("One or both players not found.");
             return;
         }
-        Player p1 = players[a];
-        Player p2 = players[b];
-        System.out.printf("%s: played=%d, wins=%d, win percentage=%.2f%%n",
-                p1.getName(), p1.getMatchesPlayed(), p1.getWins(), p1.getWinPercentage());
-        System.out.printf("%s: played=%d, wins=%d, win percentage=%.2f%%n",
-                p2.getName(), p2.getMatchesPlayed(), p2.getWins(), p2.getWinPercentage());
-        System.out.println("Head-to-head: " + p1.getName() + " won " + headToHeadWins[a][b]
-                + " times, " + p2.getName() + " won " + headToHeadWins[b][a] + " times.");
         if (a == b) {
-            System.out.println("Please select teo different players.");
+            System.out.println("Please select two different players.");
             return;
         }
+        Player p1 = players[a];
+        Player p2 = players[b];
+        System.out.printf("%s | matches=%d | wins=%d | win percentage=%.2f%%%n",
+                p1.getName(), p1.getMatchesPlayed(), p1.getWins(), p1.getWinPercentage());
+        System.out.printf("%s | matches=%d | wins=%d | win percentage=%.2f%%%n",
+                p2.getName(), p2.getMatchesPlayed(), p2.getWins(), p2.getWinPercentage());
+        System.out.println("\nHead-to-head: " + p1.getName() + " won " + headToHeadWins[a][b]
+                + " times, " + p2.getName() + " won " + headToHeadWins[b][a] + " times.");
     }
 
     private void filterWins() {
