@@ -17,6 +17,14 @@ public class Player {
         this.matchesPlayed = 0;
         this.wins = 0;
     }
+    public Player(String name, int matchesPlayed, int wins){
+        this(name);
+        if (matchesPlayed < 0 || wins < 0 || wins > matchesPlayed) {
+            throw new IllegalArgumentException("Invalid matches played or wins");
+        }
+        this.matchesPlayed = matchesPlayed;
+        this.wins = wins;
+    }
 
     public String getName() {
         return name;

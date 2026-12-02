@@ -12,6 +12,7 @@ public class Game {
     private MatchResult[] matchHistory = new MatchResult[10000];
     private int matchCount = 0;
     public void menu() {
+        loadMatchResults();
         int choice;
         do {
             System.out.println(" Payload Pursuit Menu: ");
@@ -31,6 +32,7 @@ public class Game {
             else if (choice == 5) searchHistory();
             else if (choice == 6) filterWins();
         } while (choice != 7);
+        saveData();
         System.out.println("Exiting the game. Goodbye!");
     }
 
@@ -299,6 +301,33 @@ public class Game {
             matchCount++;
         } else {
             System.out.println("Match history is full.");
+        }
+    }
+    private void loadMatchResults(){
+        playerCount = DataStore.loadPlayers(RuleConfig.PLAYER_FILE, players);
+        matchCount = DataStore.loadMatches(RuleConfig.MATCH_FILE, matchHistory);
+
+        for (int i = 0; i < matchCount; i++) {
+            MatchResult match = matchHistory[i];
+            // Process each loaded match result
+            int a = findPlayer(match.getPlayer1());
+            int b = findPlayer(match.getPlayer2());
+            if (a == -1 || b == -1) continue;
+            if (match.getScore1() < match.getScore2()) headToHeadWins[a][b]++;
+            else if (match.getScore2() < match.getScore1()) headToHeadWins[b][a]++;
+        }
+        if (playerCount > 0 || matchCount > 0){
+            System.out.println("Loaded " + playerCount + " players and " + matchCount + " matches from files.");
+        } else {
+            System.out.println("No data loaded from files.");
+
+        }
+    }
+    private void saveData() {
+        boolean playersSaved = DataStore.savePlayers(RuleConfig.PLAYER_FILE, players, playerCount);
+        boolean matchesSaved = DataStore.saveMatches(RuleConfig.MATCH_FILE, matchHistory, matchCount);
+        if (playersSaved && matchesSaved) {
+            System.out.println("Data saved successfully.");
         }
     }
 }

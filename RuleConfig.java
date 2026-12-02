@@ -7,6 +7,11 @@ public final class RuleConfig {
     public static final int SIM_MIN_CARDS = 2;
     public static final int SIM_MAX_CARDS = 6;
     public static final int SIM_OFFSET = 1;
+    public static final int MAX_PLAYERS= 1000;
+    public static final int MAX_MATCHES= 10000;
+
+    public static final String PLAYER_FILE = "players.txt";
+    public static final String MATCH_FILE = "matches.txt";
 
     private RuleConfig() {
     }
