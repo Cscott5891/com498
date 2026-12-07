@@ -11,6 +11,7 @@ public class Hand {
         cards = new Card[52];
         cardCount = 0;
     }
+
     // Adds a card to the hand. Throws an exception if the hand is full.
     public void addCard(Card card) {
         if (cardCount < cards.length) {
@@ -19,7 +20,8 @@ public class Hand {
             throw new IllegalStateException("Hand is full.");
         }
     }
-// Sum of all card values with every Ace countated as 11.
+
+    // Sum of all card values with every Ace countated as 11.
     public int getTotal() {
         int totalValue = 0;
         for (int i = 0; i < cardCount; i++) {
@@ -27,6 +29,7 @@ public class Hand {
         }
         return totalValue;
     }
+
     // Number of Aces in the hand.
     public int countAces() {
         int aceCount = 0;
@@ -37,30 +40,26 @@ public class Hand {
         }
         return aceCount;
     }
+
     // Ace optimization, starts with every ace coutned as 11, then tries counting 0, 1.
     // Ace as 1 and keeps whichever.
     // Total gives the LOWEST round score against the target.
     public int getBestTotal(int target) {
-
-        int totalValue = getTotal();
+        int total = getTotal();
         int aceCount = countAces();
 
-        int bestTotal = totalValue;
-        int bestDistance = Math.abs(target - totalValue);
+        int bestTotal = total;
+        int bestScore = ScoreCalculator.scoreForTotal(total, target);
 
         for (int i = 0; i < aceCount; i++) {
+            total -= 10; // one more Ace goes from 11 to 1
+            int score = ScoreCalculator.scoreForTotal(total, target);
 
-            // Change one Ace from 11 to 1.
-            totalValue -= 10;
-            int distance = Math.abs(target - totalValue);
-            // Strict "<": on an exact tie we keep the earlier total.
-
-            if (distance < bestDistance) {
-                bestDistance = distance;
-                bestTotal = totalValue;
+            if (score < bestScore) {
+                bestScore = score;
+                bestTotal = total;
             }
         }
-
         return bestTotal;
     }
 }
